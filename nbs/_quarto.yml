@@ -46,6 +46,7 @@ website:
           - lib_nbs/index_docs.ipynb
           - lib_nbs/clustering/01_core.ipynb
           - lib_nbs/dataset/01_core.ipynb
+          - lib_nbs/dynamics/01_core.ipynb
           - lib_nbs/nn/01_core.ipynb
           - lib_nbs/sr/01_core.ipynb
           - lib_nbs/vae/01_core.ipynb

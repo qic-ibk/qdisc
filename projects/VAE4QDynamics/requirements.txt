@@ -1,0 +1,6 @@
+# in addition to qdisc (pip install -e . from the repository root)
+jupyter
+physics-tenpy   # O2_analysis: MPS (tested with 1.1.1)
+sympy           # O2_analysis: van Vleck recursion (tested with 1.14.0)
+threadpoolctl
+pytest

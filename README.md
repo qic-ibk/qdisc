@@ -100,6 +100,12 @@ Documentation can be found hosted on this GitHub
 [repository](https://github.com/qic-ibk/qdisc)’s
 [pages](https://qic-ibk.github.io/qdisc/).
 
+## Projects
+
+The `projects` folder contains the code, data and results of works based on the library:
+
+- [VAE4QDynamics](https://github.com/qic-ibk/qdisc/tree/main/projects/VAE4QDynamics): VAEs for snapshot trajectories of quantum dynamics (module `qdisc.dynamics`), applied to quenches of the transverse-field Ising model and to the periodically driven PXP model.
+
 ## Citing
 
 If you find the library useful in your projects, please cite the

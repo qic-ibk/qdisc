@@ -1,4 +1,4 @@
-Datasets go here (not tracked). From `projects/VAE4QDynamics`:
+Due to the storage limit of github, we only provide the code regenerating the data:
 
 ```bash
 python data_generation/TFIM_dataset.py --preset train   # data/tfim_snapshots_1d.npz

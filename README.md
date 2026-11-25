@@ -10,8 +10,7 @@
 
 <h3 align="center">
 
-<em>Interpretable Machine Learning • Quantum Physics • Scientific
-Discovery</em>
+<em>Interpretable Machine Learning • Quantum Physics • Scientific Discovery</em>
 </h3>
 
 <p align="center">
@@ -34,18 +33,9 @@ Discovery</em>
 <a href="https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto1_vae.html">Tutorials</a>
 </p>
 
-`QDisc` is a library for discovering quantum phenomena from raw quantum
-data via interpretable machine learning. Without any prior knowledge on
-the input data, the pipeline aims to uncover unknown regimes and find
-order parameters that can help us identify interesting physics in a
-human readable form.
+`QDisc` is a library for discovering quantum phenomena from raw quantum data via interpretable machine learning. Without any prior knowledge on the input data, the pipeline aims to uncover unknown regimes and find order parameters that can help us identify interesting physics in a human readable form.
 
-The pipeline is composed of two main components: first, a variational
-autoencoder (VAE) learns representations that compress the input into
-the minimal set of physical parameters needed to understand the data.
-Second, and based on the learned representations, a symbolic regression
-(SR) module finds closed form equations able to distinguish the
-different identified regimes.
+The pipeline is composed of two main components: first, a variational autoencoder (VAE) learns representations that compress the input into the minimal set of physical parameters needed to understand the data. Second, and based on the learned representations, a symbolic regression (SR) module finds closed form equations able to distinguish the different identified regimes.
 
 <p align="center">
 
@@ -53,8 +43,7 @@ different identified regimes.
 
 ## Getting Started
 
-To begin using the library, we recommend starting with the [tutorial
-notebooks](https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto1_vae.html).
+To begin using the library, we recommend starting with the [tutorial notebooks](https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto1_vae.html).
 We cover the two pillars of the `Qdisc` pipeline:
 
 1.  Using variational autoencoders to extract interpretable
@@ -63,11 +52,7 @@ We cover the two pillars of the `Qdisc` pipeline:
 2.  Finding closed forms for order paramters via symbolic regression
     ([link](https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto2_sr.html))
 
-Additional [example
-notebooks](https://qic-ibk.github.io/qdisc/examples/index_examples.html)
-are used to illustrate specific applications, as those covered in the
-[manuscript](http://arxiv.org/abs/2604.16015). For these examples, the
-quantum data are not provided:
+Additional [example notebooks](https://qic-ibk.github.io/qdisc/examples/index_examples.html) are used to illustrate specific applications, as those covered in the [manuscript](http://arxiv.org/abs/2604.16015). For these examples, the quantum data are not provided:
 
 1.  Measurement snapshots of Rydberg atom systems
     ([link](https://qic-ibk.github.io/qdisc/examples/qdisc_rydberg.html)).
@@ -80,8 +65,7 @@ quantum data are not provided:
 
 ### Installation
 
-Install latest from the GitHub
-[repository](https://github.com/qic-ibk/qdisc):
+Install latest from the GitHub [repository](https://github.com/qic-ibk/qdisc):
 
 ``` sh
 $ pip install git+https://github.com/qic-ibk/qdisc.git
@@ -89,12 +73,7 @@ $ pip install git+https://github.com/qic-ibk/qdisc.git
 
 ### Documentation
 
-The library comprises three core modules. First, `qdisc.Dataset` enables
-to handle and preprocess the data efficiently. Next, `qdisc.vae`
-provides tools to construct, customize, and train variational
-autoencoders (VAEs), including predefined architectures and high-level
-training modules. Finally, `qdisc.sr` allows to train symbolic
-regression (SR) models based on insights gained from the VAEs.
+The library comprises three core modules. First, `qdisc.Dataset` enables to handle and preprocess the data efficiently. Next, `qdisc.vae` provides tools to construct, customize, and train variational autoencoders (VAEs), including predefined architectures and high-level training modules. Finally, `qdisc.sr` allows to train symbolic regression (SR) models based on insights gained from the VAEs.
 
 Documentation can be found hosted on this GitHub
 [repository](https://github.com/qic-ibk/qdisc)’s
@@ -102,18 +81,15 @@ Documentation can be found hosted on this GitHub
 
 ## Projects
 
-The `projects` folder contains the code, data and results of works based on the library:
+The `projects` folder contains the code, data and results of further works based on the library:
 
 - [VAE4QDynamics](https://github.com/qic-ibk/qdisc/tree/main/projects/VAE4QDynamics): VAEs for snapshot trajectories of quantum dynamics (module `qdisc.dynamics`), applied to quenches of the transverse-field Ising model and to the periodically driven PXP model.
 
 ## Citing
 
-If you find the library useful in your projects, please cite the
-accompanying [paper](http://arxiv.org/abs/2604.16015):
+If you find the library useful in your projects, please cite the accompanying [paper](http://arxiv.org/abs/2604.16015):
 
-**APA:** de Schoulepnikoff, P., Nautrup, H. P., Briegel, H. J., &
-Muñoz-Gil, G. (2026). Discovering quantum phenomena with Interpretable
-Machine Learning. arXiv preprint arXiv:2604.16015.
+**APA:** de Schoulepnikoff, P., Nautrup, H. P., Briegel, H. J., & Muñoz-Gil, G. (2026). Discovering quantum phenomena with Interpretable Machine Learning. arXiv preprint arXiv:2604.16015.
 
 **BibTeX:**
 

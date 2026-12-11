@@ -5,33 +5,47 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "qdisc"
 dynamic = ["version"]
-description = ""
+description = "Discovering quantum phenomena from raw quantum data with interpretable machine learning"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = {text = "Apache-2.0"}
 authors = [{name = "PaulinDS", email = "paulinschou@gmail.com"}]
-keywords = ['nbdev']
+keywords = ["quantum physics", "machine learning", "variational autoencoder", "symbolic regression", "interpretability", "nbdev"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Physics",
 ]
 dependencies = [
-	"scipy>=1.17.0",
-        "scikit-learn>=1.8.0",
-	"jax>=0.4.38",
-	"matplotlib",
-	"netket>=3.15.2",
-	"flax",
-	"optax"
+    "numpy",
+    "scipy>=1.17.0",
+    "scikit-learn>=1.8.0",
+    "jax>=0.4.38",
+    "matplotlib",
+    "netket>=3.15.2",
+    "flax",
+    "optax",
 ]
 
 [project.optional-dependencies]
+sr = [
+    "pysr",
+    "sympy",
+]
+
+dev = [
+    "nbdev",
+    "jupyter",
+    "ipykernel",
+    "pytest",
+]
+
 cuda12 = [
-    "jax[cuda12]>=0.4.38"
+    "jax[cuda12]>=0.4.38",
 ]
 
 cuda11 = [
-    "jax[cuda11]>=0.4.38"
+    "jax[cuda11]>=0.4.38",
 ]
 
 

@@ -35,12 +35,6 @@ website:
     contents:
       - text: Get started
         href: index.ipynb
-      - section: Examples
-        contents:
-          - examples/index_examples.ipynb
-          - examples/qdisc_Rydberg.ipynb
-          - examples/qdisc_ClusterIsing.ipynb
-          - examples/qdisc_FKM.ipynb
       - section: Documentation
         contents:
           - lib_nbs/index_docs.ipynb
@@ -54,4 +48,17 @@ website:
         contents:
           - tutorials/J1J2_tuto1_VAE.ipynb
           - tutorials/J1J2_tuto2_SR.ipynb
+      - section: Projects
+        contents:
+          - section: "0. QDisc"
+            href: projects/QDisc/index.qmd
+            contents:
+              - projects/QDisc/QDisc_Rydberg.ipynb
+              - projects/QDisc/QDisc_ClusterIsing.ipynb
+              - projects/QDisc/QDisc_FKM.ipynb
+          - section: "1. VAE4QDynamics"
+            href: projects/VAE4QDynamics/index.qmd
+            contents:
+              - projects/VAE4QDynamics/VAE4QDynamics_TFIM.ipynb
+              - projects/VAE4QDynamics/VAE4QDynamics_PXPscars.ipynb
 

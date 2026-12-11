@@ -1,0 +1,43 @@
+# QDisc
+
+Notebooks of the paper introducing the library:
+
+> **Discovering quantum phenomena with Interpretable Machine Learning** — P. de Schoulepnikoff, H. Poulsen Nautrup, H. J. Briegel and G. Muñoz-Gil — [arXiv:2604.16015](http://arxiv.org/abs/2604.16015)
+
+They reproduce the results of the paper on three quantum systems, each with a different type of data:
+
+| notebook | system | data |
+|---|---|---|
+| [`QDisc_Rydberg.ipynb`](QDisc_Rydberg.ipynb) | 2D array of Rydberg atoms (13 × 13), experimental data of [Ebadi *et al.*, Nature 595, 227 (2021)](https://www.nature.com/articles/s41586-021-03582-4) | measurement snapshots |
+| [`QDisc_ClusterIsing.ipynb`](QDisc_ClusterIsing.ipynb) | cluster Ising chain (N = 15), exact ground states | classical shadows |
+| [`QDisc_FKM.ipynb`](QDisc_FKM.ipynb) | Falicov-Kimball model (4 × 4), Monte Carlo | hybrid data: occupations of the localized particles and densities of the itinerant ones |
+
+Each notebook trains the VAE (`qdisc.vae`), analyses its latent representation and its decoder (conditional probabilities, reconstruction of observables), and uses symbolic regression (`qdisc.sr`) to find closed-form expressions for the order parameters of the identified regimes.
+
+The quantum data are not provided: the cells that load them fail when run, and the notebooks are meant to be read with their stored outputs. Trained models and intermediate results are pickled next to the notebooks (`*.pkl`, not tracked by git).
+
+These notebooks apply the library to research problems. For a step-by-step introduction to its modules, start with the tutorials on [VAEs](https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto1_vae.html) and [symbolic regression](https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto2_sr.html), which use the J1-J2 model.
+
+## Package versions
+
+For exact reproducibility, the notebooks were run with:
+
+```
+jax==0.4.38
+jaxlib==0.4.38
+netket==3.15.2
+flax==0.10.4
+optax==0.2.4
+CUDA 12.4
+```
+
+## Citation
+
+```bibtex
+@article{de_schoulepnikoff2026discovering,
+  title={Discovering quantum phenomena with Interpretable Machine Learning},
+  author={de Schoulepnikoff, Paulin and Nautrup, Hendrik Poulsen and Briegel, Hans J and Mu{\~n}oz-Gil, Gorka},
+  journal={arXiv preprint arXiv:2604.16015},
+  year={2026}
+}
+```

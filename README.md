@@ -16,7 +16,7 @@
 <p align="center">
 
 <img src="https://img.shields.io/badge/python-3.11%2B-blue" alt="Python >=3.11">
-<img src="https://img.shields.io/badge/license-MIT-green" alt="License">
+<img src="https://img.shields.io/badge/license-Apache--2.0-green" alt="License">
 <a href="https://qic-ibk.github.io/qdisc/">
 <img src="https://img.shields.io/badge/docs-online-blue">
 <a href="https://doi.org/10.5281/zenodo.19607943">
@@ -31,6 +31,8 @@
 <a href="https://qic-ibk.github.io/qdisc/lib_nbs/index_docs.html">Documentation</a>
 \|
 <a href="https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto1_vae.html">Tutorials</a>
+\|
+<a href="https://github.com/qic-ibk/qdisc/tree/main/projects">Projects</a>
 </p>
 
 `QDisc` is a library for discovering quantum phenomena from raw quantum data via interpretable machine learning. Without any prior knowledge on the input data, the pipeline aims to uncover unknown regimes and find order parameters that can help us identify interesting physics in a human readable form.
@@ -44,22 +46,16 @@ The pipeline is composed of two main components: first, a variational autoencode
 ## Getting Started
 
 To begin using the library, we recommend starting with the [tutorial notebooks](https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto1_vae.html).
-We cover the two pillars of the `Qdisc` pipeline:
+We cover the two pillars of the `QDisc` pipeline:
 
 1.  Using variational autoencoders to extract interpretable
     representations
     ([link](https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto1_vae.html))
-2.  Finding closed forms for order paramters via symbolic regression
+2.  Finding closed forms for order parameters via symbolic regression
     ([link](https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto2_sr.html))
 
-Additional [example notebooks](https://qic-ibk.github.io/qdisc/examples/index_examples.html) are used to illustrate specific applications, as those covered in the [manuscript](http://arxiv.org/abs/2604.16015). For these examples, the quantum data are not provided:
-
-1.  Measurement snapshots of Rydberg atom systems
-    ([link](https://qic-ibk.github.io/qdisc/examples/qdisc_rydberg.html)).
-2.  Classical shadows of the cluster Ising model
-    ([link](https://qic-ibk.github.io/qdisc/examples/qdisc_clusterising.html)).
-3.  Hybrid data from a fermionic system
-    ([link](https://qic-ibk.github.io/qdisc/examples/qdisc_fkm.html)).
+The [projects](#projects) then show the library at work on research
+problems, starting with the results of the paper introducing it.
 
 ## Usage
 
@@ -71,9 +67,14 @@ Install latest from the GitHub [repository](https://github.com/qic-ibk/qdisc):
 $ pip install git+https://github.com/qic-ibk/qdisc.git
 ```
 
+The genetic search space of the symbolic regression uses
+[PySR](https://github.com/MilesCranmer/PySR), installed with the `sr`
+extra:
+`pip install "qdisc[sr] @ git+https://github.com/qic-ibk/qdisc.git"`.
+
 ### Documentation
 
-The library comprises three core modules. First, `qdisc.Dataset` enables to handle and preprocess the data efficiently. Next, `qdisc.vae` provides tools to construct, customize, and train variational autoencoders (VAEs), including predefined architectures and high-level training modules. Finally, `qdisc.sr` allows to train symbolic regression (SR) models based on insights gained from the VAEs.
+The library comprises three core modules. First, `qdisc.dataset` enables to handle and preprocess the data efficiently. Next, `qdisc.vae` provides tools to construct, customize, and train variational autoencoders (VAEs), including predefined architectures and high-level training modules. Finally, `qdisc.sr` allows to train symbolic regression (SR) models based on insights gained from the VAEs. They are complemented by `qdisc.nn` (neural network architectures), `qdisc.clustering` (Gaussian mixture clustering of the learned representations) and `qdisc.dynamics` (VAEs for time series of measurements, see the VAE4QDynamics project).
 
 Documentation can be found hosted on this GitHub
 [repository](https://github.com/qic-ibk/qdisc)’s
@@ -81,9 +82,10 @@ Documentation can be found hosted on this GitHub
 
 ## Projects
 
-The `projects` folder contains the code, data and results of further works based on the library:
+The `projects` folder contains the code and results of the research works based on the library:
 
-- [VAE4QDynamics](https://github.com/qic-ibk/qdisc/tree/main/projects/VAE4QDynamics): VAEs for snapshot trajectories of quantum dynamics (module `qdisc.dynamics`), applied to quenches of the transverse-field Ising model and to the periodically driven PXP model.
+0.  [QDisc](https://github.com/qic-ibk/qdisc/tree/main/projects/QDisc): the paper introducing the library, [*Discovering quantum phenomena with Interpretable Machine Learning*](http://arxiv.org/abs/2604.16015). The notebooks apply the VAE and symbolic regression to measurement snapshots of Rydberg atom arrays ([notebook](https://github.com/qic-ibk/qdisc/blob/main/projects/QDisc/QDisc_Rydberg.ipynb)), classical shadows of the cluster Ising model ([notebook](https://github.com/qic-ibk/qdisc/blob/main/projects/QDisc/QDisc_ClusterIsing.ipynb)) and hybrid data from the Falicov-Kimball model ([notebook](https://github.com/qic-ibk/qdisc/blob/main/projects/QDisc/QDisc_FKM.ipynb)). The quantum data are not provided.
+1.  [VAE4QDynamics](https://github.com/qic-ibk/qdisc/tree/main/projects/VAE4QDynamics): the paper *Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays*. VAEs for snapshot trajectories of quantum dynamics (module `qdisc.dynamics`), applied to quenches of the transverse-field Ising model and to the periodically driven PXP model. Datasets and trained models are on Hugging Face ([datasets](https://huggingface.co/datasets/PaulinDS/VAE4QDynamics), [models](https://huggingface.co/PaulinDS/VAE4QDynamics)).
 
 ## Citing
 

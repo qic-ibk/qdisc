@@ -2,12 +2,6 @@ website:
   sidebar:
     contents:
       - index.ipynb
-      - section: examples
-        contents:
-          - examples/index_examples.ipynb
-          - examples/qdisc_ClusterIsing.ipynb
-          - examples/qdisc_FKM.ipynb
-          - examples/qdisc_Rydberg.ipynb
       - section: lib_nbs
         contents:
           - lib_nbs/index_docs.ipynb
@@ -29,6 +23,19 @@ website:
           - section: vae
             contents:
               - lib_nbs/vae/01_core.ipynb
+      - section: projects
+        contents:
+          - section: QDisc
+            contents:
+              - projects/QDisc/QDisc_ClusterIsing.ipynb
+              - projects/QDisc/QDisc_FKM.ipynb
+              - projects/QDisc/QDisc_Rydberg.ipynb
+            href: projects/QDisc/index.qmd
+          - section: VAE4QDynamics
+            contents:
+              - projects/VAE4QDynamics/VAE4QDynamics_PXPscars.ipynb
+              - projects/VAE4QDynamics/VAE4QDynamics_TFIM.ipynb
+            href: projects/VAE4QDynamics/index.qmd
       - section: tutorials
         contents:
           - tutorials/J1J2_tuto1_VAE.ipynb

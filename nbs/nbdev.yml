@@ -1,9 +1,13 @@
 project:
   output-dir: _docs
-
 website:
-  title: "qdisc"
-  site-url: "https://qic-ibk.github.io/qdisc"
-  description: ""
+  title: qdisc
+  site-url: https://qic-ibk.github.io/qdisc
+  description: Discovering quantum phenomena from raw quantum data with interpretable
+    machine learning
   repo-branch: main
-  repo-url: "https://github.com/qic-ibk/qdisc"
+  repo-url: https://github.com/qic-ibk/qdisc
+format-links:
+- html
+- format: commonmark
+  text: Markdown

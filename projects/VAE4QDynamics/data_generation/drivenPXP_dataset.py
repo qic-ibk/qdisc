@@ -26,12 +26,6 @@ bit-for-bit identical to the published file)::
 
     python data_generation/drivenPXP_dataset.py --out data/pxp_driven_dataset.npz
 
-Time-step error: the paper dataset uses n_sub = 30 sub-steps per period
-(dt = T/30 ~ 0.07 at omega = 3). Compared with a converged integration
-(n_sub = 600) this changes the return probability and the staggered
-magnetisation by up to ~0.05 for |Delta| <~ 10 and up to ~0.1-0.15 at the
-largest drive amplitudes (Delta1 ~ 16) over 45 periods. Pass e.g.
-``--n_sub 300`` for a converged dataset.
 """
 
 from __future__ import annotations

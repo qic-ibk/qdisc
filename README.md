@@ -10,14 +10,13 @@
 
 <h3 align="center">
 
-<em>Interpretable Machine Learning • Quantum Physics • Scientific
-Discovery</em>
+<em>Interpretable Machine Learning • Quantum Physics • Scientific Discovery</em>
 </h3>
 
 <p align="center">
 
 <img src="https://img.shields.io/badge/python-3.11%2B-blue" alt="Python >=3.11">
-<img src="https://img.shields.io/badge/license-MIT-green" alt="License">
+<img src="https://img.shields.io/badge/license-Apache--2.0-green" alt="License">
 <a href="https://qic-ibk.github.io/qdisc/">
 <img src="https://img.shields.io/badge/docs-online-blue">
 <a href="https://doi.org/10.5281/zenodo.19607943">
@@ -32,20 +31,13 @@ Discovery</em>
 <a href="https://qic-ibk.github.io/qdisc/lib_nbs/index_docs.html">Documentation</a>
 \|
 <a href="https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto1_vae.html">Tutorials</a>
+\|
+<a href="https://github.com/qic-ibk/qdisc/tree/main/projects">Projects</a>
 </p>
 
-`QDisc` is a library for discovering quantum phenomena from raw quantum
-data via interpretable machine learning. Without any prior knowledge on
-the input data, the pipeline aims to uncover unknown regimes and find
-order parameters that can help us identify interesting physics in a
-human readable form.
+`QDisc` is a library for discovering quantum phenomena from raw quantum data via interpretable machine learning. Without any prior knowledge on the input data, the pipeline aims to uncover unknown regimes and find order parameters that can help us identify interesting physics in a human readable form.
 
-The pipeline is composed of two main components: first, a variational
-autoencoder (VAE) learns representations that compress the input into
-the minimal set of physical parameters needed to understand the data.
-Second, and based on the learned representations, a symbolic regression
-(SR) module finds closed form equations able to distinguish the
-different identified regimes.
+The pipeline is composed of two main components: first, a variational autoencoder (VAE) learns representations that compress the input into the minimal set of physical parameters needed to understand the data. Second, and based on the learned representations, a symbolic regression (SR) module finds closed form equations able to distinguish the different identified regimes.
 
 <p align="center">
 
@@ -53,67 +45,76 @@ different identified regimes.
 
 ## Getting Started
 
-To begin using the library, we recommend starting with the [tutorial
-notebooks](https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto1_vae.html).
-We cover the two pillars of the `Qdisc` pipeline:
+To begin using the library, we recommend starting with the [tutorial notebooks](https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto1_vae.html).
+We cover the two pillars of the `QDisc` pipeline:
 
 1.  Using variational autoencoders to extract interpretable
     representations
     ([link](https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto1_vae.html))
-2.  Finding closed forms for order paramters via symbolic regression
+2.  Finding closed forms for order parameters via symbolic regression
     ([link](https://qic-ibk.github.io/qdisc/tutorials/j1j2_tuto2_sr.html))
 
-Additional [example
-notebooks](https://qic-ibk.github.io/qdisc/examples/index_examples.html)
-are used to illustrate specific applications, as those covered in the
-[manuscript](http://arxiv.org/abs/2604.16015). For these examples, the
-quantum data are not provided:
-
-1.  Measurement snapshots of Rydberg atom systems
-    ([link](https://qic-ibk.github.io/qdisc/examples/qdisc_rydberg.html)).
-2.  Classical shadows of the cluster Ising model
-    ([link](https://qic-ibk.github.io/qdisc/examples/qdisc_clusterising.html)).
-3.  Hybrid data from a fermionic system
-    ([link](https://qic-ibk.github.io/qdisc/examples/qdisc_fkm.html)).
+The [projects](#projects) then show the library at work on research
+problems, starting with the results of the paper introducing it.
 
 ## Usage
 
 ### Installation
 
-Install latest from the GitHub
-[repository](https://github.com/qic-ibk/qdisc):
+Install latest from the GitHub [repository](https://github.com/qic-ibk/qdisc):
 
 ``` sh
 $ pip install git+https://github.com/qic-ibk/qdisc.git
 ```
 
+The genetic search space of the symbolic regression uses
+[PySR](https://github.com/MilesCranmer/PySR), installed with the `sr`
+extra:
+`pip install "qdisc[sr] @ git+https://github.com/qic-ibk/qdisc.git"`.
+
 ### Documentation
 
-The library comprises three core modules. First, `qdisc.Dataset` enables
-to handle and preprocess the data efficiently. Next, `qdisc.vae`
-provides tools to construct, customize, and train variational
-autoencoders (VAEs), including predefined architectures and high-level
-training modules. Finally, `qdisc.sr` allows to train symbolic
-regression (SR) models based on insights gained from the VAEs.
+The library comprises three core modules. First, `qdisc.dataset` enables to handle and preprocess the data efficiently. Next, `qdisc.vae` provides tools to construct, customize, and train variational autoencoders (VAEs), including predefined architectures and high-level training modules. Finally, `qdisc.sr` allows to train symbolic regression (SR) models based on insights gained from the VAEs. They are complemented by `qdisc.nn` (neural network architectures), `qdisc.clustering` (Gaussian mixture clustering of the learned representations) and `qdisc.dynamics` (VAEs for time series of measurements, see the VAE4QDynamics project).
 
 Documentation can be found hosted on this GitHub
 [repository](https://github.com/qic-ibk/qdisc)’s
 [pages](https://qic-ibk.github.io/qdisc/).
 
+## Projects
+
+The `projects` folder contains the code and results of the research works based on the library:
+
+0.  [QDisc](https://github.com/qic-ibk/qdisc/tree/main/projects/QDisc): the paper introducing the library, [*Discovering quantum phenomena with interpretable machine learning*](https://doi.org/10.1038/s42005-026-02977-x) (Communications Physics, 2026). The notebooks apply the VAE and symbolic regression to measurement snapshots of Rydberg atom arrays ([notebook](https://github.com/qic-ibk/qdisc/blob/main/projects/QDisc/QDisc_Rydberg.ipynb)), classical shadows of the cluster Ising model ([notebook](https://github.com/qic-ibk/qdisc/blob/main/projects/QDisc/QDisc_ClusterIsing.ipynb)) and hybrid data from the Falicov-Kimball model ([notebook](https://github.com/qic-ibk/qdisc/blob/main/projects/QDisc/QDisc_FKM.ipynb)). The quantum data are not provided.
+1.  [VAE4QDynamics](https://github.com/qic-ibk/qdisc/tree/main/projects/VAE4QDynamics): the paper [*Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays*](https://arxiv.org/abs/2612.18565). VAEs for snapshot trajectories of quantum dynamics (module `qdisc.dynamics`), applied to quenches of the transverse-field Ising model and to the periodically driven PXP model. Datasets and trained models are on Hugging Face ([datasets](https://huggingface.co/datasets/PaulinDS/VAE4QDynamics), [models](https://huggingface.co/PaulinDS/VAE4QDynamics)).
+
 ## Citing
 
-If you find the library useful in your projects, please cite the
-accompanying [paper](http://arxiv.org/abs/2604.16015):
+If you find the library useful in your projects, please cite the accompanying [paper](https://doi.org/10.1038/s42005-026-02977-x):
 
-**APA:** de Schoulepnikoff, P., Nautrup, H. P., Briegel, H. J., &
-Muñoz-Gil, G. (2026). Discovering quantum phenomena with Interpretable
-Machine Learning. arXiv preprint arXiv:2604.16015.
+**APA:** de Schoulepnikoff, P., Poulsen Nautrup, H., Briegel, H. J., & Muñoz-Gil, G. (2026). Discovering quantum phenomena with interpretable machine learning. *Communications Physics*. https://doi.org/10.1038/s42005-026-02977-x
 
 **BibTeX:**
 
     @article{de_schoulepnikoff2026discovering,
-      title={Discovering quantum phenomena with Interpretable Machine Learning},
-      author={de Schoulepnikoff, Paulin and Nautrup, Hendrik Poulsen and Briegel, Hans J and Mu{\~n}oz-Gil, Gorka},
-      journal={arXiv preprint arXiv:2604.16015},
-      year={2026}
+      title={Discovering quantum phenomena with interpretable machine learning},
+      author={de Schoulepnikoff, Paulin and Poulsen Nautrup, Hendrik and Briegel, Hans J. and Mu{\~n}oz-Gil, Gorka},
+      journal={Communications Physics},
+      year={2026},
+      doi={10.1038/s42005-026-02977-x}
+    }
+
+If you use the module `qdisc.dynamics` (VAEs for time series of measurements), please also cite the [paper](https://arxiv.org/abs/2612.18565) of the VAE4QDynamics project:
+
+**APA:** de Schoulepnikoff, P., Poulsen Nautrup, H., Serbyn, M., Briegel, H. J., & Muñoz-Gil, G. (2026). Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays. arXiv preprint arXiv:2612.18565.
+
+**BibTeX:**
+
+    @misc{deschoulepnikoff2026interpretablemachinelearningquantum,
+          title={Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays},
+          author={Paulin de Schoulepnikoff and Hendrik Poulsen Nautrup and Maksym Serbyn and Hans J. Briegel and Gorka Muñoz-Gil},
+          year={2026},
+          eprint={2612.18565},
+          archivePrefix={arXiv},
+          primaryClass={quant-ph},
+          url={https://arxiv.org/abs/2612.18565},
     }

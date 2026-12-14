@@ -1,0 +1,8 @@
+# datasets (generated with data_generation/, see README) and outputs written by the notebooks
+data/*
+!data/README.md
+*.pkl
+# per-run files of the (w1, w2) scan and MPS checkpoints
+O2_analysis/scan_pbc_runs_O2tunable/*
+!O2_analysis/scan_pbc_runs_O2tunable/summary.npz
+*_partial.npz

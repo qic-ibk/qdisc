@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>VAE4QDynamics – QDisc</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-c1ca975166f724137fb546aa3f21d3c9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="VAE4QDynamics">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://qic-ibk.github.io/qdisc/projects/VAE4QDynamics/figs/VAE4QDynamics_architecture.svg">
+<meta property="og:site_name" content="QDisc">
+<meta name="twitter:title" content="VAE4QDynamics">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="https://qic-ibk.github.io/qdisc/projects/VAE4QDynamics/figs/VAE4QDynamics_architecture.svg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../figs/qdisc_logo.png" alt="" class="navbar-logo light-content">
+    <img src="../../figs/qdisc_logo.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">QDisc</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/qic-ibk/qdisc"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../projects/QDisc/index.html">Projects</a></li><li class="breadcrumb-item"><a href="../../projects/VAE4QDynamics/index.html">1. VAE4QDynamics</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Get started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Documentation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lib_nbs/index_docs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lib_nbs/clustering/core.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Clustering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lib_nbs/dataset/core.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dataset</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lib_nbs/dynamics/core.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dynamics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lib_nbs/nn/core.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Neural networks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lib_nbs/sr/core.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Symbolic regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lib_nbs/vae/core.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">VAE</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Tutorials</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../tutorials/j1j2_tuto1_vae.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Training VAEs on quantum data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../tutorials/j1j2_tuto2_sr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Extracting order parameters with SR</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Projects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../projects/QDisc/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">0. QDisc</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: 0. QDisc">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/QDisc/qdisc_rydberg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rydberg atoms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/QDisc/qdisc_clusterising.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cluster Ising model</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/QDisc/qdisc_fkm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Falicov-Kimball model</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../projects/VAE4QDynamics/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">1. VAE4QDynamics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: 1. VAE4QDynamics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/VAE4QDynamics/vae4qdynamics_tfim.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Transverse-field Ising chain</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/VAE4QDynamics/vae4qdynamics_pxpscars.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Driven PXP chain</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#contents" id="toc-contents" class="nav-link active" data-scroll-target="#contents">Contents</a></li>
+  <li><a href="#installation" id="toc-installation" class="nav-link" data-scroll-target="#installation">Installation</a></li>
+  <li><a href="#data-and-trained-models" id="toc-data-and-trained-models" class="nav-link" data-scroll-target="#data-and-trained-models">Data and trained models</a></li>
+  <li><a href="#reproducing-the-results" id="toc-reproducing-the-results" class="nav-link" data-scroll-target="#reproducing-the-results">Reproducing the results</a>
+  <ul class="collapse">
+  <li><a href="#numerical-settings" id="toc-numerical-settings" class="nav-link" data-scroll-target="#numerical-settings">Numerical settings</a></li>
+  <li><a href="#conventions" id="toc-conventions" class="nav-link" data-scroll-target="#conventions">Conventions</a></li>
+  </ul></li>
+  <li><a href="#o2-analysis" id="toc-o2-analysis" class="nav-link" data-scroll-target="#o2-analysis">O2 analysis</a></li>
+  <li><a href="#citation" id="toc-citation" class="nav-link" data-scroll-target="#citation">Citation</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/qic-ibk/qdisc/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.md"><i class="bi bi-file-code"></i>CommonMark</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../projects/QDisc/index.html">Projects</a></li><li class="breadcrumb-item"><a href="../../projects/VAE4QDynamics/index.html">1. VAE4QDynamics</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">VAE4QDynamics</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Code, data and results of the paper</p>
+<blockquote class="blockquote">
+<p><strong>Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays</strong> — P. de Schoulepnikoff, H. Poulsen Nautrup, M. Serbyn, H. J. Briegel and G. Muñoz-Gil — <a href="https://arxiv.org/abs/2612.18565">arXiv:2612.18565</a></p>
+</blockquote>
+<p>Datasets and trained models: <a href="https://huggingface.co/datasets/PaulinDS/VAE4QDynamics">Hugging Face datasets</a> · <a href="https://huggingface.co/PaulinDS/VAE4QDynamics">Hugging Face models</a> (see <a href="#data-and-trained-models">Data and trained models</a>).</p>
+<p>In this project, we adapted the VAE to handle data from quantum dynamics: time series of projective measurements. The encoder compresses an entire time series into a few latent variables, and an autoregressive decoder generates snapshots at any requested time, including times beyond the training window. The VAE thereby learns a representation of the parameter space that highlights the various dynamical regimes, and its active latent variables point to the observables needed to distinguish them.</p>
+<p>This VAE acting on trajectories of measurements (<a href="https://qic-ibk.github.io/qdisc/lib_nbs/dynamics/core.html#traj_class_learned_cpvae"><code>qdisc.dynamics.core.Traj_class_learned_cpVAE</code></a>) is implemented using transformer layers. The decoder handles time explicitly through a damped Galerkin head: a sum of damped oscillations whose frequencies, decay rates and amplitudes are learned from the latent variables. The method is benchmarked on a quench of the transverse-field Ising chain and then applied to a periodically driven Rydberg chain (PXP model), where it singles out slow many-body scars at the zeros of Bessel functions. This folder contains the notebooks that train and analyse the models (stored with the outputs of the runs of the paper), the data generation, and further analyses of these slow scars (effective Hamiltonian <span class="math inline">\(O_2\)</span>, exact and MPS revivals).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs/VAE4QDynamics_architecture.svg" class="img-fluid figure-img"></p>
+<figcaption>Architecture of the trajectory VAE</figcaption>
+</figure>
+</div>
+<p>The encoder embeds a time series of snapshots <span class="math inline">\(\mathcal{X}\)</span> of shape (B, T, N) (batch, times, sites), applies <span class="math inline">\(L_{\rm enc}\)</span> transformer layers that alternate self-attention over the sites and over the times, pools the result over time and then over space, and projects it onto the mean <span class="math inline">\(\mu\)</span> and the standard deviation <span class="math inline">\(\sigma\)</span> of the latent posterior. The decoder is autoregressive over the sites: it embeds the previous outcomes <span class="math inline">\(x\)</span> (causal self-attention) and the sampled latents <span class="math inline">\(z\)</span> (cross-attention) in <span class="math inline">\(L_{\rm dec}\)</span> transformer layers, and a dense projection gives the site-resolved basis vectors <span class="math inline">\(\Phi\)</span>. The damped Galerkin head combines them with time-dependent coefficients set by <span class="math inline">\(z\)</span> and returns the measurement distribution <span class="math inline">\(p(\mathbf{x}(t_k)|\mathbf{z},t_k)\)</span> at any time <span class="math inline">\(t_k\)</span>.</p>
+<section id="contents" class="level1">
+<h1>Contents</h1>
+<pre><code>VAE4QDynamics_TFIM.ipynb       trajectory VAE on quenches of the transverse-field Ising chain
+VAE4QDynamics_PXPscars.ipynb   trajectory VAE on the driven PXP chain
+data_generation/
+    TFIM_dataset.py            TFIM quenches (exact, Krylov)
+    drivenPXP_dataset.py       driven PXP chain (Trotterised, blockaded subspace)
+data/                          datasets: download from Hugging Face or generate with data_generation
+O2_analysis/                   Floquet / van Vleck analysis, ED and ring-MPS revival scans, and their results
+tests/                         tests of the data generation and of the O2 analysis (pytest)
+figs/                          architecture figure</code></pre>
+<p>The VAE models, the training objective and the metrics are part of the library (<code>qdisc.dynamics</code>, documented in <code>nbs/lib_nbs/dynamics/01_core.ipynb</code> and on the <a href="https://qic-ibk.github.io/qdisc/lib_nbs/dynamics/core.html">documentation website</a>).</p>
+</section>
+<section id="installation" class="level1">
+<h1>Installation</h1>
+<p>From the root of the repository:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-e</span> .                                          <span class="co"># qdisc</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> projects/VAE4QDynamics/requirements.txt    <span class="co"># TeNPy, SymPy, Jupyter, pytest</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="data-and-trained-models" class="level1">
+<h1>Data and trained models</h1>
+<p>The datasets and the trained models of the paper are available on Hugging Face:</p>
+<ul>
+<li>datasets: <a href="https://huggingface.co/datasets/PaulinDS/VAE4QDynamics"><code>PaulinDS/VAE4QDynamics</code></a> (dataset repository),</li>
+<li>trained models: <a href="https://huggingface.co/PaulinDS/VAE4QDynamics"><code>PaulinDS/VAE4QDynamics</code></a> (model repository).</li>
+</ul>
+<p>To download them, from this folder (<code>pip install huggingface_hub</code>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> huggingface_hub <span class="im">import</span> snapshot_download</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># datasets -&gt; data/</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>snapshot_download(repo_id<span class="op">=</span><span class="st">"PaulinDS/VAE4QDynamics"</span>, repo_type<span class="op">=</span><span class="st">"dataset"</span>, allow_patterns<span class="op">=</span><span class="st">"*.npz"</span>, local_dir<span class="op">=</span><span class="st">"data"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># trained models -&gt; this folder (next to the notebooks)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>snapshot_download(repo_id<span class="op">=</span><span class="st">"PaulinDS/VAE4QDynamics"</span>, allow_patterns<span class="op">=</span><span class="st">"*.pkl"</span>, local_dir<span class="op">=</span><span class="st">"."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>file</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>data/tfim_snapshots_1d.npz</code></td>
+<td>TFIM, N = 12, g in {1, 1.25, 1.5, 1.75, 2}, 601 times in [0, 30], 1000 X-basis snapshots per time (3.4 MB)</td>
+</tr>
+<tr class="even">
+<td><code>data/tfim_snapshots_1d_other_gs.npz</code></td>
+<td>same for 50 random g in [1, 2] (test set, 35 MB)</td>
+</tr>
+<tr class="odd">
+<td><code>data/pxp_driven_dataset.npz</code></td>
+<td>driven PXP, N = 14, 41 x 41 grid of (Delta_m, Delta_0), 451 times (10 per drive period), 500 Z-basis snapshots per time (30 Trotter steps per drive period; 0.54 GB, 5.3 GB in memory)</td>
+</tr>
+<tr class="even">
+<td><code>VAE4QDynamics_PXPscars_TrajClass_VAE_data.pkl</code></td>
+<td>trained model of the driven PXP chain (parameters and training history)</td>
+</tr>
+<tr class="odd">
+<td><code>VAE4QDynamics_TFIM_TrajClassK8_VAE_data_model0.pkl</code></td>
+<td>TFIM model with K = 8 used in Fig. 2a, b (model 0 of the K = 8 run: parameters, training history, latents, decoder samples)</td>
+</tr>
+</tbody>
+</table>
+<p>The dataset card on Hugging Face describes the arrays and conventions, the model card the content of the pickles and how to load the models outside the notebooks. With the downloaded models, the training cells can be skipped:</p>
+<ul>
+<li><code>VAE4QDynamics_PXPscars.ipynb</code>: in the training section, run the cell that selects the training set; in the training cell, keep only the definition of <code>VAE</code> and replace the training loop by <code>with open('VAE4QDynamics_PXPscars_TrajClass_VAE_data.pkl', 'rb') as f: data = pickle.load(f)</code>; skip the cell that writes this pickle. The results section then runs as is.</li>
+<li><code>VAE4QDynamics_TFIM.ipynb</code>: the file contains model 0 of the K = 8 run only. In the results section, replace the cell that loads <code>VAE4QDynamics_TFIM_TrajClassK8_VAE_data.pkl</code> by <code>with open('VAE4QDynamics_TFIM_TrajClassK8_VAE_data_model0.pkl', 'rb') as f: data = pickle.load(f)</code> followed by <code>params, latvar = data['params'], data['latvar']</code>; the cells of Fig. 2a then run as is, and the decoder samples of Fig. 2b are in <code>data['S_reconstructed']</code>. Fig. 2c and the K scan need the 10 models of each K, i.e.&nbsp;the training cells.</li>
+</ul>
+<p>The datasets can also be regenerated, from this folder, with the scripts of <code>data_generation/</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> data_generation/TFIM_dataset.py <span class="at">--preset</span> train   <span class="co"># ~10 s</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> data_generation/TFIM_dataset.py <span class="at">--preset</span> test    <span class="co"># ~2 min, needs JAX</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> data_generation/drivenPXP_dataset.py             <span class="co"># a few hours on one core</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="reproducing-the-results" class="level1">
+<h1>Reproducing the results</h1>
+<p>The notebooks are stored with the outputs (figures and printed values) of the runs used for the paper; running them again gives the same results, up to round-off between machines and JAX versions. Trained models and analysis results are pickled next to the notebooks (<code>*.pkl</code>, not tracked). Each notebook starts with a description of the system, the hyperparameters and the correspondence between the notation of the paper and that of the code.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>paper</th>
+<th>notebook</th>
+<th>section</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fig. 2a–c</td>
+<td><code>VAE4QDynamics_TFIM.ipynb</code></td>
+<td>Results of the model of the main text</td>
+</tr>
+<tr class="even">
+<td>TFIM appendix: influence of the number of modes K</td>
+<td><code>VAE4QDynamics_TFIM.ipynb</code></td>
+<td>Dependence on the number of frequencies K</td>
+</tr>
+<tr class="odd">
+<td>Fig. 3a, b</td>
+<td><code>VAE4QDynamics_PXPscars.ipynb</code></td>
+<td>Dataset, Latent space</td>
+</tr>
+<tr class="even">
+<td>Driven-PXP appendix: training and reconstruction</td>
+<td><code>VAE4QDynamics_PXPscars.ipynb</code></td>
+<td>Reconstruction, Latent space</td>
+</tr>
+<tr class="odd">
+<td>Driven-PXP appendix: robustness of the latent representation</td>
+<td><code>VAE4QDynamics_PXPscars.ipynb</code></td>
+<td>Robustness of the latent representation</td>
+</tr>
+<tr class="even">
+<td>Driven-PXP appendix: regression of z_2</td>
+<td><code>VAE4QDynamics_PXPscars.ipynb</code></td>
+<td>Linear regression of z_2</td>
+</tr>
+<tr class="odd">
+<td>Fig. 4a</td>
+<td><code>O2_analysis/drivenPXP_ED_MPS.ipynb</code></td>
+<td>Revivals vs system size</td>
+</tr>
+<tr class="even">
+<td>Appendix: weighting the terms of O2</td>
+<td><code>O2_analysis/drivenPXP_ED_MPS.ipynb</code></td>
+<td>Weighting the two terms of O2</td>
+</tr>
+<tr class="odd">
+<td>Appendix: high-frequency expansion at Bessel zeros (checks), O2 and PXP spectra</td>
+<td><code>O2_analysis/expansion_check_and_spectrum.ipynb</code></td>
+<td>all</td>
+</tr>
+<tr class="even">
+<td>Table of g_2</td>
+<td><code>O2_analysis/vanvleck.py</code></td>
+<td><code>g2(alpha, n)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The time traces behind Fig. 4b (half-chain entanglement entropy) are stored in <code>O2_analysis/scan_pbc_runs/*.npz</code> (key <code>S_half</code>).</p>
+<ul>
+<li><strong><code>VAE4QDynamics_TFIM.ipynb</code></strong> — 10 models for each number of frequencies K in {2, 4, 6, 8, 12, 16, 32}; latent space vs.&nbsp;magnetisation, generalisation to unseen g, to intermediate and to later times; dependence on K.</li>
+<li><strong><code>VAE4QDynamics_PXPscars.ipynb</code></strong> — model trained on patches of the (Delta_0, Delta_m) plane; reconstruction and extrapolation of the staggered magnetisation, latent maps, linear regression of the second latent on the snapshots, slow revivals at Bessel zeros, robustness to initialisation and to the training window.</li>
+<li><strong><code>O2_analysis/drivenPXP_ED_MPS.ipynb</code></strong> — first-revival fidelity of PXP, O2 and the drive vs.&nbsp;N (ED up to N = 22, ring MPS for N = 50, 100), and the (w1, w2) map of the tunable O2.</li>
+<li><strong><code>O2_analysis/expansion_check_and_spectrum.ipynb</code></strong> — checks of the van Vleck expansion and of the identities of the appendix; spectrum of O2 and PXP and the scar tower.</li>
+</ul>
+<section id="numerical-settings" class="level2">
+<h2 class="anchored" data-anchor-id="numerical-settings">Numerical settings</h2>
+<p>The notebooks run JAX in 64-bit mode and with the non-partitionable threefry PRNG (<code>jax_threefry_partitionable = False</code>, the default of JAX &lt; 0.5). Both settings were in effect when the results of the paper were produced (64-bit mode was switched on implicitly by importing NetKet), and keeping them makes the seeds in the notebooks reproduce the original random streams.</p>
+</section>
+<section id="conventions" class="level2">
+<h2 class="anchored" data-anchor-id="conventions">Conventions</h2>
+<ul>
+<li>Spins are +/-1. TFIM: measurement in the X basis, +1 &lt;-&gt; |+&gt;. PXP: measurement in the Z basis, +1 &lt;-&gt; Rydberg excitation; sublattice A (excited in the Néel state) is formed by the even code indices 0, 2, …, i.e.&nbsp;the odd sites 1, 3, … when the sites are numbered from 1 as in the paper.</li>
+<li>PXP model: <code>H(t) = Omega sum_i P X_i P + (Delta_0 + Delta_m cos(omega t)) sum_i n_i</code>, Omega = 1, omega = 3; time in the PXP notebook is in units of the drive period 2 pi / omega.</li>
+<li>Objective: negative log-likelihood per spin + gamma * KL per snapshot (+ beta * total correlation). The KL weight beta of the paper is <code>gamma</code> in the code; the total-correlation weight <code>beta</code> is 0 in all experiments.</li>
+<li>Galerkin head: <code>num_freqs</code> is the number of frequencies K of the paper and <code>num_basis</code> = P + 1 the number of basis vectors (8 in all experiments, i.e.&nbsp;P = 7).</li>
+<li>Latent variables: the latents are sorted by their mean log-variance; z_1 and z_2 of the paper are <code>latvar['mu0']</code> and <code>latvar['mu1']</code> (means of the encoder). Plot labels of the form mu_k use the original index k of the latent neuron.</li>
+<li>MIG: computed with a single latent coordinate (the most informative one), for which it is the normalised mutual information between that coordinate and the observable (<code>get_mig_jax(z, m)[0][0, 0]</code>); this is the MI of the paper.</li>
+</ul>
+</section>
+</section>
+<section id="o2-analysis" class="level1">
+<h1>O2 analysis</h1>
+<p><code>O2_analysis/</code> is self-contained (NumPy/SciPy, TeNPy for MPS, SymPy for the van Vleck recursion):</p>
+<ul>
+<li><code>pxp_floquet.py</code> — Z2 symmetry sectors of the PXP ring, exact Floquet operator and spectrum, revivals.</li>
+<li><code>vanvleck.py</code> — van Vleck high-frequency expansion to arbitrary order using <code>vV_recur.py</code> (third-party, MIT, see <code>THIRD_PARTY_LICENSES.md</code>); closed forms of the leading terms; O2 and its tunable version.</li>
+<li><code>o2_spectrum.py</code> — spectrum of O2 / PXP, symmetry checks and scar-tower analysis.</li>
+<li><code>mps_revivals.py</code>, <code>mps_ring.py</code> — MPS time evolution (TeNPy) on open chains and on rings (folded ordering), with ED cross-checks (<code>python mps_revivals.py --check</code>, <code>python mps_ring.py --check</code>).</li>
+<li><code>scan_pbc.py</code> — driver of the ED / MPS revival scans (<code>python scan_pbc.py --help</code>).</li>
+<li>Results used in the paper: <code>scan_pbc_runs/</code> (ED and MPS runs of the N scan), <code>scan_pbc_runs_O2tunable/summary.npz</code> (first revivals of all (w1, w2) runs) and <code>all_first_rev_fid_O2tunable.npy</code> (the (w1, w2) map). The 2720 per-run files of the (w1, w2) scan (192 MB) are not tracked; they are recreated by the scan cells of <code>drivenPXP_ED_MPS.ipynb</code>.</li>
+</ul>
+</section>
+<section id="citation" class="level1">
+<h1>Citation</h1>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">deschoulepnikoff2026interpretablemachinelearningquantum</span>,</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span>={Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays},</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>      <span class="dt">author</span>={Paulin de Schoulepnikoff and Hendrik Poulsen Nautrup and Maksym Serbyn and Hans J. Briegel and Gorka Muñoz-Gil},</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">year</span>={2026},</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">eprint</span>={2612.18565},</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">archivePrefix</span>={arXiv},</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">primaryClass</span>={quant-ph},</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">url</span>={https://arxiv.org/abs/2612.18565},</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/qic-ibk\.github\.io\/qdisc\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/qic-ibk/qdisc/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

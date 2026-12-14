@@ -2,7 +2,7 @@
 
 Notebooks of the paper introducing the library:
 
-> **Discovering quantum phenomena with Interpretable Machine Learning** — P. de Schoulepnikoff, H. Poulsen Nautrup, H. J. Briegel and G. Muñoz-Gil — [arXiv:2604.16015](http://arxiv.org/abs/2604.16015)
+> **Discovering quantum phenomena with interpretable machine learning** — P. de Schoulepnikoff, H. Poulsen Nautrup, H. J. Briegel and G. Muñoz-Gil — Communications Physics (2026), [doi:10.1038/s42005-026-02977-x](https://doi.org/10.1038/s42005-026-02977-x) — [arXiv:2604.16015](http://arxiv.org/abs/2604.16015)
 
 They reproduce the results of the paper on three quantum systems, each with a different type of data:
 
@@ -35,9 +35,10 @@ CUDA 12.4
 
 ```bibtex
 @article{de_schoulepnikoff2026discovering,
-  title={Discovering quantum phenomena with Interpretable Machine Learning},
-  author={de Schoulepnikoff, Paulin and Nautrup, Hendrik Poulsen and Briegel, Hans J and Mu{\~n}oz-Gil, Gorka},
-  journal={arXiv preprint arXiv:2604.16015},
-  year={2026}
+  title={Discovering quantum phenomena with interpretable machine learning},
+  author={de Schoulepnikoff, Paulin and Poulsen Nautrup, Hendrik and Briegel, Hans J. and Mu{\~n}oz-Gil, Gorka},
+  journal={Communications Physics},
+  year={2026},
+  doi={10.1038/s42005-026-02977-x}
 }
 ```

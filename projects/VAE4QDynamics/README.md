@@ -2,7 +2,7 @@
 
 Code, data and results of the paper
 
-> **Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays** — P. de Schoulepnikoff, H. Poulsen Nautrup, M. Serbyn, H. J. Briegel and G. Muñoz-Gil — [arXiv:TODO](https://arxiv.org/abs/TODO)
+> **Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays** — P. de Schoulepnikoff, H. Poulsen Nautrup, M. Serbyn, H. J. Briegel and G. Muñoz-Gil — [arXiv:2612.18565](https://arxiv.org/abs/2612.18565)
 
 Datasets and trained models: [Hugging Face datasets](https://huggingface.co/datasets/PaulinDS/VAE4QDynamics) · [Hugging Face models](https://huggingface.co/PaulinDS/VAE4QDynamics) (see [Data and trained models](#data-and-trained-models)).
 
@@ -131,10 +131,13 @@ The notebooks run JAX in 64-bit mode and with the non-partitionable threefry PRN
 ## Citation
 
 ```bibtex
-@article{de_schoulepnikoff2026interpretable,
-  title   = {Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays},
-  author  = {de Schoulepnikoff, Paulin and Poulsen Nautrup, Hendrik and Serbyn, Maksym and Briegel, Hans J. and Mu{\~n}oz-Gil, Gorka},
-  journal = {arXiv preprint arXiv:TODO},
-  year    = {2026},
+@misc{deschoulepnikoff2026interpretablemachinelearningquantum,
+      title={Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays},
+      author={Paulin de Schoulepnikoff and Hendrik Poulsen Nautrup and Maksym Serbyn and Hans J. Briegel and Gorka Muñoz-Gil},
+      year={2026},
+      eprint={2612.18565},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph},
+      url={https://arxiv.org/abs/2612.18565},
 }
 ```

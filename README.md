@@ -84,20 +84,37 @@ Documentation can be found hosted on this GitHub
 
 The `projects` folder contains the code and results of the research works based on the library:
 
-0.  [QDisc](https://github.com/qic-ibk/qdisc/tree/main/projects/QDisc): the paper introducing the library, [*Discovering quantum phenomena with Interpretable Machine Learning*](http://arxiv.org/abs/2604.16015). The notebooks apply the VAE and symbolic regression to measurement snapshots of Rydberg atom arrays ([notebook](https://github.com/qic-ibk/qdisc/blob/main/projects/QDisc/QDisc_Rydberg.ipynb)), classical shadows of the cluster Ising model ([notebook](https://github.com/qic-ibk/qdisc/blob/main/projects/QDisc/QDisc_ClusterIsing.ipynb)) and hybrid data from the Falicov-Kimball model ([notebook](https://github.com/qic-ibk/qdisc/blob/main/projects/QDisc/QDisc_FKM.ipynb)). The quantum data are not provided.
-1.  [VAE4QDynamics](https://github.com/qic-ibk/qdisc/tree/main/projects/VAE4QDynamics): the paper *Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays*. VAEs for snapshot trajectories of quantum dynamics (module `qdisc.dynamics`), applied to quenches of the transverse-field Ising model and to the periodically driven PXP model. Datasets and trained models are on Hugging Face ([datasets](https://huggingface.co/datasets/PaulinDS/VAE4QDynamics), [models](https://huggingface.co/PaulinDS/VAE4QDynamics)).
+0.  [QDisc](https://github.com/qic-ibk/qdisc/tree/main/projects/QDisc): the paper introducing the library, [*Discovering quantum phenomena with interpretable machine learning*](https://doi.org/10.1038/s42005-026-02977-x) (Communications Physics, 2026). The notebooks apply the VAE and symbolic regression to measurement snapshots of Rydberg atom arrays ([notebook](https://github.com/qic-ibk/qdisc/blob/main/projects/QDisc/QDisc_Rydberg.ipynb)), classical shadows of the cluster Ising model ([notebook](https://github.com/qic-ibk/qdisc/blob/main/projects/QDisc/QDisc_ClusterIsing.ipynb)) and hybrid data from the Falicov-Kimball model ([notebook](https://github.com/qic-ibk/qdisc/blob/main/projects/QDisc/QDisc_FKM.ipynb)). The quantum data are not provided.
+1.  [VAE4QDynamics](https://github.com/qic-ibk/qdisc/tree/main/projects/VAE4QDynamics): the paper [*Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays*](https://arxiv.org/abs/2612.18565). VAEs for snapshot trajectories of quantum dynamics (module `qdisc.dynamics`), applied to quenches of the transverse-field Ising model and to the periodically driven PXP model. Datasets and trained models are on Hugging Face ([datasets](https://huggingface.co/datasets/PaulinDS/VAE4QDynamics), [models](https://huggingface.co/PaulinDS/VAE4QDynamics)).
 
 ## Citing
 
-If you find the library useful in your projects, please cite the accompanying [paper](http://arxiv.org/abs/2604.16015):
+If you find the library useful in your projects, please cite the accompanying [paper](https://doi.org/10.1038/s42005-026-02977-x):
 
-**APA:** de Schoulepnikoff, P., Nautrup, H. P., Briegel, H. J., & Muñoz-Gil, G. (2026). Discovering quantum phenomena with Interpretable Machine Learning. arXiv preprint arXiv:2604.16015.
+**APA:** de Schoulepnikoff, P., Poulsen Nautrup, H., Briegel, H. J., & Muñoz-Gil, G. (2026). Discovering quantum phenomena with interpretable machine learning. *Communications Physics*. https://doi.org/10.1038/s42005-026-02977-x
 
 **BibTeX:**
 
     @article{de_schoulepnikoff2026discovering,
-      title={Discovering quantum phenomena with Interpretable Machine Learning},
-      author={de Schoulepnikoff, Paulin and Nautrup, Hendrik Poulsen and Briegel, Hans J and Mu{\~n}oz-Gil, Gorka},
-      journal={arXiv preprint arXiv:2604.16015},
-      year={2026}
+      title={Discovering quantum phenomena with interpretable machine learning},
+      author={de Schoulepnikoff, Paulin and Poulsen Nautrup, Hendrik and Briegel, Hans J. and Mu{\~n}oz-Gil, Gorka},
+      journal={Communications Physics},
+      year={2026},
+      doi={10.1038/s42005-026-02977-x}
+    }
+
+If you use the module `qdisc.dynamics` (VAEs for time series of measurements), please also cite the [paper](https://arxiv.org/abs/2612.18565) of the VAE4QDynamics project:
+
+**APA:** de Schoulepnikoff, P., Poulsen Nautrup, H., Serbyn, M., Briegel, H. J., & Muñoz-Gil, G. (2026). Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays. arXiv preprint arXiv:2612.18565.
+
+**BibTeX:**
+
+    @misc{deschoulepnikoff2026interpretablemachinelearningquantum,
+          title={Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays},
+          author={Paulin de Schoulepnikoff and Hendrik Poulsen Nautrup and Maksym Serbyn and Hans J. Briegel and Gorka Muñoz-Gil},
+          year={2026},
+          eprint={2612.18565},
+          archivePrefix={arXiv},
+          primaryClass={quant-ph},
+          url={https://arxiv.org/abs/2612.18565},
     }
